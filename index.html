@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kid Chores To-Do List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- HEADER -->
+        <header>
+            <div class="header-top">
+                <button id="parent-mode-btn" class="btn-icon">👨‍👩‍👦 Parent Mode</button>
+            </div>
+            
+            <div class="profiles-container" id="profiles-container">
+                <p class="loading" style="color: white;">Loading profiles...</p>
+                <!-- Child Cards will be injected here -->
+            </div>
+            
+            <div class="stars-container pulse-animation">
+                ⭐ <span id="total-stars">0</span>
+            </div>
+        </header>
+
+        <!-- CHILD VIEW (Main Dashboard) -->
+        <main id="child-view" class="view active">
+            
+            <section class="chores-section slide-up">
+                <h2>📝 Today's Tasks</h2>
+                <div id="todo-list" class="chores-list">
+                    <p class="loading">Loading your tasks...</p>
+                </div>
+            </section>
+
+            <section class="chores-section slide-up" style="animation-delay: 0.1s;">
+                <h2>⏳ Pending Approval</h2>
+                <p class="section-desc">Tasks you've completed that are waiting for parent approval.</p>
+                <div id="pending-list" class="chores-list">
+                </div>
+            </section>
+        </main>
+
+        <!-- PARENT VIEW -->
+        <main id="parent-view" class="view hidden">
+            <button id="back-to-child-btn" class="btn-back">⬅️ Back to Child Mode</button>
+            <h2 class="parent-title">Parent Mode</h2>
+            
+            <div class="parent-dashboard">
+                <!-- Add Task Form -->
+                <div class="card glass-card slide-up">
+                    <h3>➕ Add New Task</h3>
+                    <form id="add-task-form">
+                        <div class="form-group">
+                            <label>Assign To</label>
+                            <select id="task-assignee" required>
+                                <option value="ALL">All Kids</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Task Name</label>
+                            <input type="text" id="task-name" placeholder="e.g., Make the Bed" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description / Instructions</label>
+                            <textarea id="task-desc" placeholder="Fold the blanket and arrange the pillows" rows="2"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Task Type</label>
+                            <select id="task-type">
+                                <option value="Daily">Everyday (Daily)</option>
+                                <option value="Onetime">Once (One-time)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="timer-reward-section">
+                            <h4>⏱️ Time & Star Settings</h4>
+                            <div class="form-group">
+                                <label>Time Limit (Mins) - <i>Enter 0 for no timer</i></label>
+                                <input type="number" id="task-time" placeholder="e.g., 10" value="0" min="0">
+                            </div>
+                            <div class="reward-split">
+                                <div class="form-group" id="fast-reward-group">
+                                    <label id="lbl-fast-reward">⭐ Stars Earned</label>
+                                    <input type="number" id="task-fast-reward" placeholder="5" value="5" min="1">
+                                </div>
+                                <div class="form-group" id="slow-reward-group" style="display: none;">
+                                    <label>⭐ Stars (Slow)</label>
+                                    <input type="number" id="task-slow-reward" placeholder="2" value="0" min="0">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary jelly-btn">Save Task</button>
+                    </form>
+                </div>
+
+                <div class="dashboard-right-col">
+                    <!-- Add Child Form -->
+                    <div class="card glass-card slide-up" style="animation-delay: 0.1s;">
+                        <h3>👦👧 Add Profile</h3>
+                        <form id="add-child-form">
+                            <div class="form-group">
+                                <label>Select Icon/Avatar</label>
+                                <div class="avatar-picker" id="avatar-picker">
+                                    <span class="avatar-option selected">🧒</span>
+                                    <span class="avatar-option">👧</span>
+                                    <span class="avatar-option">🦁</span>
+                                    <span class="avatar-option">🦸‍♂️</span>
+                                    <span class="avatar-option">🦸‍♀️</span>
+                                    <span class="avatar-option">🦄</span>
+                                    <span class="avatar-option">👨</span>
+                                    <span class="avatar-option">👩</span>
+                                    <span class="avatar-option">🧔</span>
+                                    <span class="avatar-option">👩‍🦰</span>
+                                </div>
+                                <input type="hidden" id="new-child-icon" value="🧒">
+                            </div>
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" id="new-child-name" placeholder="e.g., Alex" required>
+                            </div>
+                            <button type="submit" class="btn-primary jelly-btn">Add Profile</button>
+                        </form>
+                    </div>
+
+                    <!-- Crosscheck Area -->
+                    <div class="card glass-card crosscheck-card slide-up" style="animation-delay: 0.2s;">
+                        <h3>🔍 Approve Tasks</h3>
+                        <p class="section-desc">Approve to give stars, or Reject to ask them to redo.</p>
+                        <div id="crosscheck-list" class="chores-list">
+                        </div>
+                    </div>
+
+                    <!-- Manage Profiles -->
+                    <div class="card glass-card slide-up" style="animation-delay: 0.3s;">
+                        <h3>📋 Manage Profiles</h3>
+                        <p class="section-desc">Edit icons or names.</p>
+                        <div id="manage-profiles-list" class="chores-list" style="margin-top: 15px;">
+                            <!-- List of profiles injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- PIN MODAL -->
+        <div id="pin-modal" class="modal-overlay hidden">
+            <div class="modal slide-up">
+                <h2>Enter PIN</h2>
+                <div class="pin-display-container">
+                    <input type="password" id="pin-input" placeholder="****" maxlength="4" readonly>
+                </div>
+                <div class="numpad">
+                    <button class="numpad-btn jelly-btn" onclick="typePin('1')">1</button>
+                    <button class="numpad-btn jelly-btn" onclick="typePin('2')">2</button>
+                    <button class="numpad-btn jelly-btn" onclick="typePin('3')">3</button>
+                    <button class="numpad-btn jelly-btn" onclick="typePin('4')">4</button>
+                    <button class="numpad-btn jelly-btn" onclick="typePin('5')">5</button>
+                    <button class="numpad-btn jelly-btn" onclick="typePin('6')">6</button>
+                    <button class="numpad-btn jelly-btn" onclick="typePin('7')">7</button>
+                    <button class="numpad-btn jelly-btn" onclick="typePin('8')">8</button>
+                    <button class="numpad-btn jelly-btn" onclick="typePin('9')">9</button>
+                    <button class="numpad-btn jelly-btn numpad-del" onclick="deletePin()">⌫</button>
+                    <button class="numpad-btn jelly-btn" onclick="typePin('0')">0</button>
+                    <button class="numpad-btn jelly-btn numpad-clear" onclick="clearPin()">C</button>
+                </div>
+                <div class="modal-actions" style="margin-top: 15px;">
+                    <button id="cancel-pin-btn" class="btn-secondary jelly-btn">Cancel</button>
+                    <button id="submit-pin-btn" class="btn-primary jelly-btn">Login</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- EDIT PROFILE MODAL -->
+        <div id="edit-profile-modal" class="modal-overlay hidden">
+            <div class="modal slide-up">
+                <h2>Edit Profile</h2>
+                <form id="edit-profile-form">
+                    <input type="hidden" id="edit-child-id">
+                    <div class="form-group" style="text-align: left;">
+                        <label>Select New Icon</label>
+                        <div class="avatar-picker" id="edit-avatar-picker" style="justify-content: center;">
+                            <span class="avatar-option">🧒</span>
+                            <span class="avatar-option">👧</span>
+                            <span class="avatar-option">🦁</span>
+                            <span class="avatar-option">🦸‍♂️</span>
+                            <span class="avatar-option">🦸‍♀️</span>
+                            <span class="avatar-option">🦄</span>
+                            <span class="avatar-option">👨</span>
+                            <span class="avatar-option">👩</span>
+                            <span class="avatar-option">🧔</span>
+                            <span class="avatar-option">👩‍🦰</span>
+                        </div>
+                        <input type="hidden" id="edit-child-icon">
+                    </div>
+                    <div class="form-group" style="text-align: left;">
+                        <label>New Name</label>
+                        <input type="text" id="edit-child-name" required>
+                    </div>
+                    <div class="modal-actions" style="margin-top: 20px;">
+                        <button type="button" id="cancel-edit-btn" class="btn-secondary jelly-btn">Cancel</button>
+                        <button type="submit" class="btn-primary jelly-btn">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- NOTIFICATION TOAST -->
+        <div id="toast" class="toast hidden">Notification</div>
+
+        <!-- FULLSCREEN CONFETTI CANVAS -->
+        <canvas id="confetti-canvas"></canvas>
+
+    </div>
+
+    <!-- Confetti Script -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
