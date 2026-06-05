@@ -1,7 +1,7 @@
 // =========================================================
 // KONFIGURASI API GOOGLE APPS SCRIPT
 // =========================================================
-const API_URL = "https://script.google.com/macros/s/AKfycbw-BkdtIKkhiA8XAgTnYCena0pCouvomsQNQzcFckYqYhQpeQS-xMwfuLmx2dvPsxdN/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzYPjvxpewuVclYoehb0kK7R_yIb-vq2-aCvRFgbXtCdfxe5Wu5TiILNREOQpSIURGx_A/exec";
 
 // =========================================================
 // STATE & VARIABEL GLOBAL
@@ -39,7 +39,7 @@ async function init() {
         return;
     }
     await fetchData();
-    
+
     // Auto-refresh every 3 seconds
     setInterval(fetchData, 3000);
 }
@@ -204,7 +204,7 @@ function createChoreCard(chore, type) {
                 <button class="action-btn jelly-btn finish hidden" id="finish-${chore.ID}" onclick="finishTask('${chore.ID}', true)">✅ Finish</button>
             `;
             card.appendChild(timerContainer);
-            
+
             const savedStartTime = localStorage.getItem('timer_' + chore.ID);
             if (savedStartTime) {
                 setTimeout(() => resumeTimer(chore.ID, parseInt(savedStartTime)), 0);
@@ -427,10 +427,10 @@ function openEditModal(id, name, icon) {
     document.getElementById('edit-child-id').value = id;
     document.getElementById('edit-child-name').value = name;
     document.getElementById('edit-child-icon').value = icon;
-    
+
     const options = document.querySelectorAll('#edit-avatar-picker .avatar-option');
     options.forEach(o => {
-        if(o.innerText === icon) {
+        if (o.innerText === icon) {
             o.classList.add('selected');
         } else {
             o.classList.remove('selected');
@@ -447,14 +447,14 @@ document.getElementById('edit-profile-form').addEventListener('submit', async (e
     const icon = document.getElementById('edit-child-icon').value;
 
     document.getElementById('edit-profile-modal').classList.add('hidden');
-    
+
     const success = await sendAction({
         action: 'editChild',
         childId: id,
         name: name,
         icon: icon
     });
-    if(success) {
+    if (success) {
         showToast("Profile updated!");
     }
 });

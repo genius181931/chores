@@ -313,6 +313,8 @@ button {
     align-items: center;
     gap: 6px;
     border: 2px solid #FFE0B2;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 /* Timer styles */
